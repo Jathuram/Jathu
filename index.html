@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en" data-theme="cyan">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070a11">
+  <meta name="description" content="Jathuram — Full-Stack Developer in Training &amp; Web Developer based in Batticaloa, Sri Lanka.">
+  <title>Jathuram — Full-Stack Developer in Training</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Scroll Progress HUD -->
+  <div class="scroll-hud" aria-hidden="true">
+    <div class="scroll-hud-bar" id="scrollProgress"></div>
+  </div>
+
+  <!-- Animated Background Layers -->
+  <canvas id="particleCanvas" class="particle-canvas" aria-hidden="true"></canvas>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="scanline-overlay" aria-hidden="true"></div>
+
+  <!-- Stylish Navigation Bar -->
+  <header class="site-header" id="top">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Jathuram home">
+        <span class="brand-mark">J<span>.</span></span>
+        <span class="brand-text">
+          <span class="brand-name">JATHURAM</span>
+          <span class="brand-sub">DEV // PORTFOLIO</span>
+        </span>
+      </a>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#home" class="nav-link active" data-section="home">Home</a>
+        <a href="#about" class="nav-link" data-section="about">About Me</a>
+        <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+        <a href="#contact" class="nav-link nav-cta" data-section="contact">
+          Contact <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="nav-controls">
+        <!-- Theme Switcher -->
+        <div class="theme-switcher" role="group" aria-label="Choose color theme">
+          <button type="button" class="theme-dot is-active" data-theme-set="cyan" title="Cyber Cyan &amp; Violet" aria-label="Cyber Cyan and Violet theme" aria-pressed="true"></button>
+          <button type="button" class="theme-dot" data-theme-set="magenta" title="Neon Blue &amp; Magenta" aria-label="Neon Blue and Magenta theme" aria-pressed="false"></button>
+          <button type="button" class="theme-dot" data-theme-set="matrix" title="Matrix Emerald Green" aria-label="Matrix Emerald Green theme" aria-pressed="false"></button>
+          <button type="button" class="theme-dot" data-theme-set="crimson" title="Crimson / Obsidian" aria-label="Crimson and Obsidian theme" aria-pressed="false"></button>
+        </div>
+
+        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME / HERO SECTION -->
+    <section class="hero shell" id="home">
+      <div class="hero-copy reveal is-visible">
+        <p class="eyebrow">
+          <span class="status-dot"></span>
+          AVAILABLE FOR LEARNING &amp; COLLABORATION
+          <span class="eyebrow-line"></span>
+        </p>
+
+        <h1>
+          Hi, I'm <span class="gradient-text">Jathuram</span>
+        </h1>
+
+        <div class="typing-row" aria-live="polite">
+          <span class="typing-prefix">&gt;_</span>
+          <span class="typing-text" id="typingText">Full-Stack Developer in Training</span>
+          <span class="typing-cursor" aria-hidden="true"></span>
+        </div>
+
+        <!-- Update your personal bio here anytime -->
+        <p class="hero-description">
+          Building modern, responsive web experiences while growing from core <strong>HTML &amp; CSS</strong> foundations toward full-stack <strong>JavaScript</strong> development. Based in <strong>Batticaloa, Sri Lanka</strong>.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">
+            <span>View Projects</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="button button-glass" href="#contact">
+            <span>Contact Me</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="hero-telemetry">
+          <div class="telemetry-item">
+            <span class="telemetry-label">LOCATION</span>
+            <span class="telemetry-value">Batticaloa, LK</span>
+          </div>
+          <div class="telemetry-divider" aria-hidden="true"></div>
+          <div class="telemetry-item">
+            <span class="telemetry-label">CURRENT FOCUS</span>
+            <span class="telemetry-value">HTML · CSS · JS</span>
+          </div>
+          <div class="telemetry-divider" aria-hidden="true"></div>
+          <div class="telemetry-item">
+            <span class="telemetry-label">STATUS</span>
+            <span class="telemetry-value status-online">Training Active</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Terminal Widget -->
+      <div class="hero-visual reveal is-visible">
+        <div class="orbit orbit-outer" aria-hidden="true"></div>
+        <div class="orbit orbit-inner" aria-hidden="true"></div>
+
+        <div class="terminal-card tilt-card" data-tilt>
+          <div class="terminal-header">
+            <div class="terminal-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="terminal-title">jathuram@dev: ~/portfolio</div>
+            <div class="terminal-badge">LIVE</div>
+          </div>
+
+          <div class="terminal-body" id="terminalOutput" role="log" aria-live="polite" aria-label="Interactive developer terminal output">
+            <p class="term-line term-muted">Welcome to Jathuram OS v2.0 — interactive shell ready.</p>
+            <p class="term-line">Type <span class="term-cmd">help</span> to explore commands, or try <span class="term-cmd">about</span>, <span class="term-cmd">skills</span>, <span class="term-cmd">theme matrix</span>.</p>
+            <div class="term-block">
+              <p class="term-line"><span class="term-prompt">jathuram@lk:~$</span> whoami</p>
+              <p class="term-line term-accent">Jathuram — Full-Stack Developer in Training &amp; Web Developer</p>
+            </div>
+          </div>
+
+          <form class="terminal-input-row" id="terminalForm" autocomplete="off">
+            <label for="terminalInput" class="term-prompt">jathuram@lk:~$</label>
+            <input
+              id="terminalInput"
+              type="text"
+              placeholder="type 'help' and press Enter..."
+              spellcheck="false"
+              aria-label="Terminal command input"
+            >
+          </form>
+
+          <div class="terminal-quick-cmds" aria-label="Quick terminal commands">
+            <button type="button" data-cmd="about">about</button>
+            <button type="button" data-cmd="skills">skills</button>
+            <button type="button" data-cmd="location">location</button>
+            <button type="button" data-cmd="roadmap">roadmap</button>
+            <button type="button" data-cmd="contact">contact</button>
+          </div>
+        </div>
+
+        <div class="float-tag tag-html" aria-hidden="true">&lt;/&gt; HTML5</div>
+        <div class="float-tag tag-css" aria-hidden="true"># CSS3</div>
+      </div>
+
+      <a class="scroll-cue" href="#about" aria-label="Scroll to About Me section">
+        <span class="scroll-cue-line"></span>
+        <span>SCROLL TO EXPLORE</span>
+      </a>
+    </section>
+
+    <!-- ABOUT ME SECTION -->
+    <section class="about section-space" id="about">
+      <div class="shell">
+        <div class="section-heading reveal">
+          <p class="eyebrow">01 // ABOUT ME</p>
+          <h2>Building foundations<br>with <span class="gradient-text">purpose &amp; curiosity.</span></h2>
+        </div>
+
+        <div class="about-grid">
+          <!-- Profile Photo Slot (Easy to replace with your photo later) -->
+          <aside class="profile-card glass-card tilt-card reveal" data-tilt>
+            <div class="profile-frame">
+              <!--
+                To add your profile photo later:
+                1. Save your photo in this folder (e.g., profile.jpg).
+                2. Uncomment the <img> line below and remove the .profile-placeholder div.
+              -->
+              <!-- <img src="profile.jpg" alt="Jathuram profile photo" class="profile-photo"> -->
+              <div class="profile-placeholder" aria-label="Profile photo placeholder">
+                <div class="holo-ring" aria-hidden="true"></div>
+                <span class="placeholder-initials">J<span>.</span></span>
+                <span class="placeholder-label">PHOTO // COMING SOON</span>
+              </div>
+            </div>
+
+            <div class="profile-card-info">
+              <h3>Jathuram</h3>
+              <p class="profile-role">Full-Stack Developer in Training</p>
+
+              <div class="profile-meta-list">
+                <div class="profile-meta-row">
+                  <span class="meta-key">EDUCATION</span>
+                  <span class="meta-val">G.C.E. O/L</span>
+                </div>
+                <div class="profile-meta-row">
+                  <span class="meta-key">CITY</span>
+                  <span class="meta-val">Batticaloa, Sri Lanka</span>
+                </div>
+                <div class="profile-meta-row">
+                  <span class="meta-key">EMAIL</span>
+                  <span class="meta-val">jathuramuthayakumar@gmail.com</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- About Content & Details -->
+          <div class="about-content reveal">
+            <!-- Edit your bio paragraphs here when you are ready -->
+            <div class="glass-card about-bio-card">
+              <div class="card-tag">BIO // EDITABLE</div>
+              <p class="large-copy">
+                I'm Jathuram, a passionate aspiring Web Developer currently training to become a Full-Stack Developer.
+              </p>
+              <p>
+                My bio is currently a short introduction — I'll be uploading my full personal story here soon. Right now, I'm focused on mastering web structure and responsive styling with HTML and CSS, while preparing to dive deep into JavaScript and modern full-stack engineering.
+              </p>
+            </div>
+
+            <div class="info-cards-row">
+              <article class="glass-card info-mini-card tilt-card" data-tilt>
+                <div class="mini-icon" aria-hidden="true">EDU</div>
+                <h4>Education</h4>
+                <p>Completed the <strong>G.C.E. Ordinary Level (O/L)</strong> Examination.</p>
+              </article>
+
+              <article class="glass-card info-mini-card tilt-card" data-tilt>
+                <div class="mini-icon" aria-hidden="true">LOC</div>
+                <h4>Location</h4>
+                <p>73/1, New Boundary Road,<br>Sinna Urani, Batticaloa, Sri Lanka.</p>
+              </article>
+            </div>
+
+            <div class="glass-card focus-strip">
+              <span class="focus-badge">MINDSET</span>
+              <p>Clean code. Consistent practice. Learning one project at a time.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS & ROADMAP SECTION -->
+    <section class="skills section-space" id="skills">
+      <div class="shell">
+        <div class="section-heading centered reveal">
+          <p class="eyebrow">02 // SKILLS &amp; TOOLKIT</p>
+          <h2>Technologies I'm <span class="gradient-text">mastering.</span></h2>
+          <p class="section-intro">My current web development foundation and the technologies next on my learning roadmap.</p>
+        </div>
+
+        <div class="skill-grid">
+          <article class="glass-card skill-card tilt-card reveal" data-tilt>
+            <div class="skill-card-top">
+              <span class="skill-icon html-icon" aria-hidden="true">5</span>
+              <span class="skill-level">FOUNDATIONS</span>
+            </div>
+            <h3>HTML5</h3>
+            <p>Structuring accessible, clean web pages using semantic elements, headings, links, lists, media, and forms.</p>
+            <div class="skill-progress" aria-label="HTML progress: Foundations practiced">
+              <div class="skill-progress-fill" data-progress="75"></div>
+            </div>
+            <div class="skill-meta">
+              <span>Structure &amp; Semantics</span>
+              <span class="skill-percent">75%</span>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card tilt-card reveal" data-tilt>
+            <div class="skill-card-top">
+              <span class="skill-icon css-icon" aria-hidden="true">#</span>
+              <span class="skill-level">FOUNDATIONS</span>
+            </div>
+            <h3>CSS3</h3>
+            <p>Designing dark futuristic interfaces with Flexbox, Grid, responsive breakpoints, transitions, and the box model.</p>
+            <div class="skill-progress" aria-label="CSS progress: Foundations practiced">
+              <div class="skill-progress-fill" data-progress="70"></div>
+            </div>
+            <div class="skill-meta">
+              <span>Layout &amp; Visual Design</span>
+              <span class="skill-percent">70%</span>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card skill-card-next tilt-card reveal" data-tilt>
+            <div class="skill-card-top">
+              <span class="skill-icon js-icon" aria-hidden="true">JS</span>
+              <span class="skill-level next-level">UP NEXT</span>
+            </div>
+            <h3>JavaScript</h3>
+            <p>My next milestone: programming logic, DOM manipulation, events, and building interactive web experiences.</p>
+            <div class="skill-progress" aria-label="JavaScript progress: Up next">
+              <div class="skill-progress-fill is-next" data-progress="20"></div>
+            </div>
+            <div class="skill-meta">
+              <span>Interactivity &amp; Logic</span>
+              <span class="skill-percent">Next</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Learning Roadmap Panel -->
+        <div class="glass-card roadmap-panel reveal">
+          <div class="roadmap-header">
+            <div>
+              <p class="eyebrow">LEARNING ROADMAP</p>
+              <h3>Path to <span class="gradient-text">Full-Stack Developer</span></h3>
+            </div>
+            <div class="learning-stamp">
+              <span>LEARN</span>
+              <strong aria-hidden="true">→</strong>
+              <span>BUILD</span>
+              <strong aria-hidden="true">→</strong>
+              <span>DEPLOY</span>
+            </div>
+          </div>
+
+          <div class="roadmap-steps">
+            <div class="roadmap-step is-active">
+              <span class="step-num">01</span>
+              <span class="step-name">HTML &amp; CSS</span>
+            </div>
+            <div class="roadmap-step is-next">
+              <span class="step-num">02</span>
+              <span class="step-name">JavaScript</span>
+            </div>
+            <div class="roadmap-step">
+              <span class="step-num">03</span>
+              <span class="step-name">Git &amp; GitHub</span>
+            </div>
+            <div class="roadmap-step">
+              <span class="step-num">04</span>
+              <span class="step-name">Frontend Frameworks</span>
+            </div>
+            <div class="roadmap-step">
+              <span class="step-num">05</span>
+              <span class="step-name">Backend &amp; APIs</span>
+            </div>
+            <div class="roadmap-step">
+              <span class="step-num">06</span>
+              <span class="step-name">Databases &amp; Deploy</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="section-footnote reveal">Skill indicators reflect my current self-learning stage, not formal certifications.</p>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section class="projects section-space" id="projects">
+      <div class="shell">
+        <div class="projects-header reveal">
+          <div class="section-heading">
+            <p class="eyebrow">03 // PROJECTS</p>
+            <h2>Projects Lab <span class="gradient-text">initializing.</span></h2>
+          </div>
+          <p class="projects-intro">No published projects yet — this space is ready to showcase real builds as I progress through my full-stack training.</p>
+        </div>
+
+        <!-- Empty-state Hero Blueprint -->
+        <div class="glass-card projects-empty-banner reveal">
+          <div class="empty-visual" aria-hidden="true">
+            <div class="radar-ring"></div>
+            <div class="radar-ring ring-2"></div>
+            <div class="radar-core">&lt;/&gt;</div>
+          </div>
+          <div class="empty-copy">
+            <span class="status-pill">STATUS // NO PROJECTS UPLOADED YET</span>
+            <h3>First projects are on the way.</h3>
+            <p>As I complete new web development builds, each project card will feature live previews, source code links, and technologies used.</p>
+          </div>
+          <a href="#contact" class="button button-glass">
+            <span>Collaborate</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <!-- Future Project Slots (replace content when you build projects) -->
+        <div class="project-grid">
+          <article class="glass-card project-slot tilt-card reveal" data-tilt>
+            <div class="project-art slot-art-1" aria-hidden="true">
+              <div class="blueprint-grid">
+                <div class="bp-bar"><i></i><i></i><i></i></div>
+                <div class="bp-body">
+                  <span></span>
+                  <div class="bp-lines"><b></b><b></b><b></b></div>
+                </div>
+              </div>
+              <span class="art-index">SLOT // 01</span>
+            </div>
+            <div class="project-info">
+              <div class="project-title-row">
+                <h3>Upcoming Web Project</h3>
+                <span class="project-status">COMING SOON</span>
+              </div>
+              <p>Reserved for my first published HTML, CSS, and JavaScript website or web application.</p>
+              <div class="tech-list">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card project-slot tilt-card reveal" data-tilt>
+            <div class="project-art slot-art-2" aria-hidden="true">
+              <div class="blueprint-modules">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <span class="art-index">SLOT // 02</span>
+            </div>
+            <div class="project-info">
+              <div class="project-title-row">
+                <h3>Interactive Frontend Build</h3>
+                <span class="project-status">PLANNED</span>
+              </div>
+              <p>Reserved for a responsive UI project exploring dynamic JavaScript features and animations.</p>
+              <div class="tech-list">
+                <span>Frontend</span>
+                <span>Responsive UI</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card project-slot tilt-card reveal" data-tilt>
+            <div class="project-art slot-art-3" aria-hidden="true">
+              <div class="blueprint-nodes">
+                <div class="node"></div>
+                <div class="node-line"></div>
+                <div class="node"></div>
+                <div class="node-line"></div>
+                <div class="node"></div>
+              </div>
+              <span class="art-index">SLOT // 03</span>
+            </div>
+            <div class="project-info">
+              <div class="project-title-row">
+                <h3>Full-Stack Application</h3>
+                <span class="project-status">FUTURE GOAL</span>
+              </div>
+              <p>Reserved for a complete full-stack application with backend APIs, authentication, and database storage.</p>
+              <div class="tech-list">
+                <span>Backend</span>
+                <span>API</span>
+                <span>Database</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact section-space" id="contact">
+      <div class="shell">
+        <div class="section-heading centered reveal">
+          <p class="eyebrow">04 // CONTACT</p>
+          <h2>Let's build something <span class="gradient-text">great together.</span></h2>
+          <p class="section-intro">Have a question, idea, or opportunity to share? Reach out directly by email or send a message below.</p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Direct Contact Details -->
+          <div class="glass-card contact-info-card reveal">
+            <h3>Direct Channels</h3>
+            <p class="contact-card-lead">I'm happy to connect with fellow learners, developers, and mentors.</p>
+
+            <div class="contact-detail-list">
+              <div class="contact-detail-item">
+                <span class="detail-icon" aria-hidden="true">@</span>
+                <div>
+                  <span class="detail-label">EMAIL ADDRESS</span>
+                  <a href="mailto:jathuramuthayakumar@gmail.com" class="detail-value">jathuramuthayakumar@gmail.com</a>
+                </div>
+              </div>
+
+              <div class="contact-detail-item">
+                <span class="detail-icon" aria-hidden="true">⌖</span>
+                <div>
+                  <span class="detail-label">LOCATION</span>
+                  <p class="detail-value">73/1, New Boundary Road, Sinna Urani, Batticaloa, Sri Lanka</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="direct-actions">
+              <a class="button button-primary" href="mailto:jathuramuthayakumar@gmail.com">
+                <span>Email Directly</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+              <button type="button" class="button button-glass" id="copyEmailBtn" data-email="jathuramuthayakumar@gmail.com">
+                <span id="copyEmailText">Copy Email</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Contact Form UI -->
+          <form class="glass-card contact-form reveal" id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="senderName">Your Name</label>
+                <input type="text" id="senderName" name="name" placeholder="Enter your name" required>
+              </div>
+              <div class="form-group">
+                <label for="senderEmail">Your Email</label>
+                <input type="email" id="senderEmail" name="email" placeholder="you@example.com" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="messageSubject">Subject</label>
+              <input type="text" id="messageSubject" name="subject" placeholder="What is this about?" required>
+            </div>
+
+            <div class="form-group">
+              <label for="messageBody">Message</label>
+              <textarea id="messageBody" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+            </div>
+
+            <button type="submit" class="button button-primary form-submit">
+              <span>Send Message</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </button>
+
+            <p class="form-note" id="formStatus" role="status" aria-live="polite">
+              Opens a pre-filled email draft to <code>jathuramuthayakumar@gmail.com</code> in your email app.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating HUD Telemetry Readout -->
+  <div class="hud-readout" aria-hidden="true">
+    <span class="hud-dot"></span>
+    <span id="hudSection">00 / HOME</span>
+    <span class="hud-sep">|</span>
+    <span id="hudPercent">0%</span>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <a class="brand footer-brand" href="#home">
+        <span class="brand-mark">J<span>.</span></span>
+        <span class="brand-name">JATHURAM</span>
+      </a>
+
+      <p class="footer-copy">
+        Designed &amp; built with HTML, CSS &amp; JavaScript · <span>© <span id="year">2026</span> Jathuram</span>
+      </p>
+
+      <a class="back-top" href="#home" aria-label="Back to top" title="Back to top">↑</a>
+    </div>
+  </footer>
+</body>
+</html>
