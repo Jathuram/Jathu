@@ -2229,8 +2229,160 @@ a.detail-value:hover {
   }
 }
 
+/* ==========================================================================
+   Custom Dot Cursor & Coding Symbols Trail
+   ========================================================================== */
+
+.cursor-symbols,
+.custom-cursor-dot,
+.custom-cursor-ring {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor label,
+  body.has-custom-cursor .theme-dot,
+  body.has-custom-cursor .terminal-quick-cmds button {
+    cursor: none;
+  }
+
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea {
+    cursor: text;
+  }
+
+  .cursor-symbols {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 9990;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .custom-cursor-dot,
+  .custom-cursor-ring {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    border-radius: 50%;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    will-change: transform, opacity;
+    transition: opacity 0.2s ease, width 0.2s ease, height 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .custom-cursor-dot {
+    z-index: 9999;
+    width: 10px;
+    height: 10px;
+    background: var(--accent);
+    box-shadow:
+      0 0 12px rgba(var(--accent-rgb), 0.95),
+      0 0 24px rgba(var(--accent-rgb), 0.55);
+  }
+
+  .custom-cursor-ring {
+    z-index: 9998;
+    width: 30px;
+    height: 30px;
+    border: 1.5px solid rgba(var(--accent-rgb), 0.55);
+    background: rgba(var(--accent-rgb), 0.04);
+    box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.2);
+  }
+
+  .custom-cursor-dot.is-visible,
+  .custom-cursor-ring.is-visible {
+    opacity: 1;
+  }
+
+  .custom-cursor-dot.is-hovering {
+    width: 6px;
+    height: 6px;
+    background: var(--accent-2);
+    box-shadow:
+      0 0 14px rgba(var(--accent-2-rgb), 0.95),
+      0 0 26px rgba(var(--accent-2-rgb), 0.6);
+  }
+
+  .custom-cursor-ring.is-hovering {
+    width: 46px;
+    height: 46px;
+    border-color: rgba(var(--accent-2-rgb), 0.85);
+    background: rgba(var(--accent-2-rgb), 0.09);
+    box-shadow: 0 0 22px rgba(var(--accent-2-rgb), 0.28);
+  }
+
+  .custom-cursor-dot.is-clicking {
+    width: 14px;
+    height: 14px;
+  }
+
+  .custom-cursor-ring.is-clicking {
+    width: 24px;
+    height: 24px;
+  }
+
+  .custom-cursor-dot.is-text,
+  .custom-cursor-ring.is-text {
+    opacity: 0;
+  }
+
+  .code-symbol-particle {
+    position: fixed;
+    top: 0;
+    left: 0;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: var(--size, 12px);
+    color: var(--accent);
+    text-shadow: 0 0 10px rgba(var(--accent-rgb), 0.75);
+    white-space: nowrap;
+    user-select: none;
+    pointer-events: none;
+    will-change: transform, opacity;
+    animation: codeSymbolDrift var(--dur, 950ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .code-symbol-particle.is-alt {
+    color: var(--accent-2);
+    text-shadow: 0 0 10px rgba(var(--accent-2-rgb), 0.75);
+  }
+
+  @keyframes codeSymbolDrift {
+    0% {
+      opacity: 0.95;
+      transform: translate(-50%, -50%) translate(0px, 0px) rotate(0deg) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -50%) translate(var(--dx, 0px), var(--dy, -36px)) rotate(var(--rot, 16deg)) scale(0.55);
+    }
+  }
+}
+
 /* Accessibility: Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor label,
+  body.has-custom-cursor .theme-dot,
+  body.has-custom-cursor .terminal-quick-cmds button {
+    cursor: auto;
+  }
+
+  .custom-cursor-dot,
+  .custom-cursor-ring,
+  .cursor-symbols {
+    display: none !important;
+  }
+
   *,
   *::before,
   *::after {

@@ -533,4 +533,130 @@
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
   }
+
+  /* ------------------------------------------------------------------------
+     12. Custom Dot Cursor & Coding Symbols Trail
+     ------------------------------------------------------------------------ */
+  const cursorDot = document.getElementById('customCursorDot');
+  const cursorRing = document.getElementById('customCursorRing');
+  const cursorSymbols = document.getElementById('cursorSymbols');
+
+  if (canHoverFine && !prefersReducedMotion && cursorDot && cursorRing && cursorSymbols) {
+    document.body.classList.add('has-custom-cursor');
+
+    const symbols = [
+      '</>', '{}', '=>', '()', '[]', ';', '&&', '||',
+      '//', '!=', '===', '#', '$', '+', '0', '1',
+      '<html>', 'CSS', 'JS', 'const', 'let', 'fn()',
+    ];
+
+    let targetX = -100;
+    let targetY = -100;
+    let ringX = -100;
+    let ringY = -100;
+    let lastSpawnX = 0;
+    let lastSpawnY = 0;
+    let lastSpawnTime = 0;
+    let activeParticles = 0;
+    const MAX_PARTICLES = 36;
+
+    const spawnCodeSymbol = (x, y, burst = false) => {
+      if (activeParticles >= MAX_PARTICLES) return;
+
+      const el = document.createElement('span');
+      const symbol = symbols[Math.floor(Math.random() * symbols.length)];
+      const angle = Math.random() * Math.PI * 2;
+      const spread = burst ? 36 + Math.random() * 42 : 18 + Math.random() * 34;
+      const dx = Math.cos(angle) * spread;
+      const dy = Math.sin(angle) * spread - (burst ? 14 : 22);
+      const rot = (Math.random() - 0.5) * 44;
+      const size = burst ? 11 + Math.random() * 5 : 10 + Math.random() * 4;
+      const dur = 760 + Math.random() * 360;
+
+      el.className = Math.random() > 0.45 ? 'code-symbol-particle' : 'code-symbol-particle is-alt';
+      el.textContent = symbol;
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+      el.style.setProperty('--dx', `${dx.toFixed(1)}px`);
+      el.style.setProperty('--dy', `${dy.toFixed(1)}px`);
+      el.style.setProperty('--rot', `${rot.toFixed(1)}deg`);
+      el.style.setProperty('--size', `${size.toFixed(1)}px`);
+      el.style.setProperty('--dur', `${Math.round(dur)}ms`);
+
+      activeParticles += 1;
+      cursorSymbols.appendChild(el);
+
+      el.addEventListener('animationend', () => {
+        el.remove();
+        activeParticles = Math.max(0, activeParticles - 1);
+      }, { once: true });
+    };
+
+    const interactiveSelector = 'a, button, label, [role="button"], .theme-dot, .roadmap-step, .project-slot, .skill-card';
+    const textSelector = 'input, textarea, [contenteditable="true"]';
+
+    const updateCursorState = (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      const isText = Boolean(target && target.closest(textSelector));
+      const isInteractive = !isText && Boolean(target && target.closest(interactiveSelector));
+
+      cursorDot.classList.toggle('is-text', isText);
+      cursorRing.classList.toggle('is-text', isText);
+      cursorDot.classList.toggle('is-hovering', isInteractive);
+      cursorRing.classList.toggle('is-hovering', isInteractive);
+    };
+
+    const animateCursorRing = () => {
+      ringX += (targetX - ringX) * 0.18;
+      ringY += (targetY - ringY) * 0.18;
+      cursorRing.style.left = `${ringX.toFixed(1)}px`;
+      cursorRing.style.top = `${ringY.toFixed(1)}px`;
+      window.requestAnimationFrame(animateCursorRing);
+    };
+
+    animateCursorRing();
+
+    document.addEventListener('mousemove', (event) => {
+      targetX = event.clientX;
+      targetY = event.clientY;
+
+      cursorDot.style.left = `${targetX}px`;
+      cursorDot.style.top = `${targetY}px`;
+      cursorDot.classList.add('is-visible');
+      cursorRing.classList.add('is-visible');
+
+      updateCursorState(event);
+
+      const now = performance.now();
+      const moved = Math.hypot(targetX - lastSpawnX, targetY - lastSpawnY);
+      if (moved >= 22 && now - lastSpawnTime >= 42) {
+        spawnCodeSymbol(targetX, targetY);
+        lastSpawnX = targetX;
+        lastSpawnY = targetY;
+        lastSpawnTime = now;
+      }
+    }, { passive: true });
+
+    document.addEventListener('mousedown', (event) => {
+      cursorDot.classList.add('is-clicking');
+      cursorRing.classList.add('is-clicking');
+
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target || !target.closest(textSelector)) {
+        for (let i = 0; i < 4; i += 1) {
+          spawnCodeSymbol(event.clientX, event.clientY, true);
+        }
+      }
+    });
+
+    document.addEventListener('mouseup', () => {
+      cursorDot.classList.remove('is-clicking');
+      cursorRing.classList.remove('is-clicking');
+    });
+
+    document.addEventListener('mouseleave', () => {
+      cursorDot.classList.remove('is-visible');
+      cursorRing.classList.remove('is-visible');
+    });
+  }
 })();
