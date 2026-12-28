@@ -2328,6 +2328,11 @@ a.detail-value:hover {
     height: 24px;
   }
 
+  .custom-cursor-ring.is-scrolling {
+    border-color: rgba(var(--accent-rgb), 0.95);
+    box-shadow: 0 0 22px rgba(var(--accent-rgb), 0.45);
+  }
+
   .custom-cursor-dot.is-text,
   .custom-cursor-ring.is-text {
     opacity: 0;

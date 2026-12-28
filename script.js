@@ -554,24 +554,48 @@
     let targetY = -100;
     let ringX = -100;
     let ringY = -100;
+    let ringStretchX = 1;
+    let ringStretchY = 1;
+    let cursorVisible = false;
     let lastSpawnX = 0;
     let lastSpawnY = 0;
     let lastSpawnTime = 0;
+    let lastScrollY = window.scrollY;
+    let scrollAccum = 0;
+    let scrollStopTimer = null;
     let activeParticles = 0;
-    const MAX_PARTICLES = 36;
+    const MAX_PARTICLES = 40;
+    const SCROLL_SPAWN_STEP = 22;
+    const SPAWN_COOLDOWN = 40;
 
-    const spawnCodeSymbol = (x, y, burst = false) => {
+    const spawnCodeSymbol = (x, y, options = {}) => {
       if (activeParticles >= MAX_PARTICLES) return;
+
+      const burst = Boolean(options.burst);
+      const scrollDir = options.scrollDir || 0;
+      const velocity = options.velocity || 0;
 
       const el = document.createElement('span');
       const symbol = symbols[Math.floor(Math.random() * symbols.length)];
-      const angle = Math.random() * Math.PI * 2;
-      const spread = burst ? 36 + Math.random() * 42 : 18 + Math.random() * 34;
-      const dx = Math.cos(angle) * spread;
-      const dy = Math.sin(angle) * spread - (burst ? 14 : 22);
+      let dx;
+      let dy;
+
+      if (scrollDir !== 0) {
+        // Stream opposite to scroll direction so a stationary dot animates like moving across the page.
+        const dir = scrollDir > 0 ? -1 : 1;
+        const speedBoost = Math.min(2.1, 0.9 + Math.abs(velocity) / 36);
+        dx = (Math.random() - 0.5) * 58;
+        dy = dir * (40 + Math.random() * 52) * speedBoost;
+      } else {
+        const angle = Math.random() * Math.PI * 2;
+        const spread = burst ? 36 + Math.random() * 42 : 18 + Math.random() * 34;
+        dx = Math.cos(angle) * spread;
+        dy = Math.sin(angle) * spread - (burst ? 14 : 22);
+      }
+
       const rot = (Math.random() - 0.5) * 44;
-      const size = burst ? 11 + Math.random() * 5 : 10 + Math.random() * 4;
-      const dur = 760 + Math.random() * 360;
+      const size = burst ? 11 + Math.random() * 5 : (scrollDir !== 0 ? 11 + Math.random() * 4 : 10 + Math.random() * 4);
+      const dur = scrollDir !== 0 ? 780 + Math.random() * 320 : 760 + Math.random() * 360;
 
       el.className = Math.random() > 0.45 ? 'code-symbol-particle' : 'code-symbol-particle is-alt';
       el.textContent = symbol;
@@ -595,22 +619,27 @@
     const interactiveSelector = 'a, button, label, [role="button"], .theme-dot, .roadmap-step, .project-slot, .skill-card';
     const textSelector = 'input, textarea, [contenteditable="true"]';
 
-    const updateCursorState = (event) => {
-      const target = event.target instanceof Element ? event.target : null;
-      const isText = Boolean(target && target.closest(textSelector));
-      const isInteractive = !isText && Boolean(target && target.closest(interactiveSelector));
+    const updateCursorStateForElement = (target) => {
+      const el = target instanceof Element ? target : null;
+      const isText = Boolean(el && el.closest(textSelector));
+      const isInteractive = !isText && Boolean(el && el.closest(interactiveSelector));
 
       cursorDot.classList.toggle('is-text', isText);
       cursorRing.classList.toggle('is-text', isText);
       cursorDot.classList.toggle('is-hovering', isInteractive);
       cursorRing.classList.toggle('is-hovering', isInteractive);
+
+      return isText;
     };
 
     const animateCursorRing = () => {
       ringX += (targetX - ringX) * 0.18;
       ringY += (targetY - ringY) * 0.18;
+      ringStretchX += (1 - ringStretchX) * 0.14;
+      ringStretchY += (1 - ringStretchY) * 0.14;
       cursorRing.style.left = `${ringX.toFixed(1)}px`;
       cursorRing.style.top = `${ringY.toFixed(1)}px`;
+      cursorRing.style.transform = `translate(-50%, -50%) scale(${ringStretchX.toFixed(3)}, ${ringStretchY.toFixed(3)})`;
       window.requestAnimationFrame(animateCursorRing);
     };
 
@@ -619,22 +648,53 @@
     document.addEventListener('mousemove', (event) => {
       targetX = event.clientX;
       targetY = event.clientY;
+      cursorVisible = true;
 
       cursorDot.style.left = `${targetX}px`;
       cursorDot.style.top = `${targetY}px`;
       cursorDot.classList.add('is-visible');
       cursorRing.classList.add('is-visible');
 
-      updateCursorState(event);
+      updateCursorStateForElement(event.target);
 
       const now = performance.now();
       const moved = Math.hypot(targetX - lastSpawnX, targetY - lastSpawnY);
-      if (moved >= 22 && now - lastSpawnTime >= 42) {
+      if (moved >= 22 && now - lastSpawnTime >= SPAWN_COOLDOWN) {
         spawnCodeSymbol(targetX, targetY);
         lastSpawnX = targetX;
         lastSpawnY = targetY;
         lastSpawnTime = now;
       }
+    }, { passive: true });
+
+    window.addEventListener('scroll', () => {
+      const currentScrollY = window.scrollY;
+      const deltaY = currentScrollY - lastScrollY;
+      lastScrollY = currentScrollY;
+
+      if (!cursorVisible || deltaY === 0) return;
+
+      const hoveredEl = document.elementFromPoint(targetX, targetY);
+      const isText = updateCursorStateForElement(hoveredEl);
+      if (isText) return;
+
+      const stretch = Math.min(0.42, Math.abs(deltaY) * 0.012);
+      ringStretchY = 1 + stretch;
+      ringStretchX = 1 - stretch * 0.45;
+      cursorRing.classList.add('is-scrolling');
+
+      scrollAccum += Math.abs(deltaY);
+      const now = performance.now();
+      if (scrollAccum >= SCROLL_SPAWN_STEP && now - lastSpawnTime >= SPAWN_COOLDOWN) {
+        spawnCodeSymbol(targetX, targetY, { scrollDir: deltaY, velocity: deltaY });
+        scrollAccum = 0;
+        lastSpawnTime = now;
+      }
+
+      if (scrollStopTimer) window.clearTimeout(scrollStopTimer);
+      scrollStopTimer = window.setTimeout(() => {
+        cursorRing.classList.remove('is-scrolling');
+      }, 180);
     }, { passive: true });
 
     document.addEventListener('mousedown', (event) => {
@@ -644,7 +704,7 @@
       const target = event.target instanceof Element ? event.target : null;
       if (!target || !target.closest(textSelector)) {
         for (let i = 0; i < 4; i += 1) {
-          spawnCodeSymbol(event.clientX, event.clientY, true);
+          spawnCodeSymbol(event.clientX, event.clientY, { burst: true });
         }
       }
     });
@@ -655,8 +715,10 @@
     });
 
     document.addEventListener('mouseleave', () => {
+      cursorVisible = false;
       cursorDot.classList.remove('is-visible');
       cursorRing.classList.remove('is-visible');
+      cursorRing.classList.remove('is-scrolling');
     });
   }
 })();
