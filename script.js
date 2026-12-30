@@ -433,23 +433,27 @@
       block.appendChild(appendLine('  theme <cyan|magenta|matrix|crimson>'));
       block.appendChild(appendLine('  clear      -> clear terminal'));
     } else if (lower === 'whoami') {
-      block.appendChild(appendLine('Jathuram — Full-Stack Developer in Training & Web Developer', 'term-accent'));
+      block.appendChild(appendLine('Jathuram Uthayakumar — Full-Stack Developer in Training', 'term-accent'));
     } else if (lower === 'about') {
-      block.appendChild(appendLine('Aspiring Full-Stack Developer based in Batticaloa, Sri Lanka.'));
-      block.appendChild(appendLine('Currently building strong foundations in HTML & CSS while preparing for JavaScript.', 'term-muted'));
+      block.appendChild(appendLine('Full-Stack Developer in Training based in Batticaloa, Sri Lanka.'));
+      block.appendChild(appendLine('Finished G.C.E O/L Examination. Currently growing skills toward full-stack development.', 'term-muted'));
     } else if (lower === 'skills') {
-      block.appendChild(appendLine('HTML5       [foundations practiced]', 'term-success'));
-      block.appendChild(appendLine('CSS3        [foundations practiced]', 'term-success'));
-      block.appendChild(appendLine('JavaScript  [up next]', 'term-warn'));
+      block.appendChild(appendLine('All 10 roadmap stages completed:', 'term-success'));
+      block.appendChild(appendLine('  Frontend : HTML5, CSS3, Responsive Web Design, Flexbox, Grid'));
+      block.appendChild(appendLine('  JS       : JavaScript, DOM Manipulation, Events, Functions, Arrays & Objects'));
+      block.appendChild(appendLine('  Backend  : PHP, Laravel, MySQL'));
+      block.appendChild(appendLine('  Tools    : Git, GitHub'));
     } else if (lower === 'projects') {
-      block.appendChild(appendLine('0 published projects yet — Projects Lab initializing.', 'term-warn'));
-      block.appendChild(appendLine('New builds will be added here as training progresses.', 'term-muted'));
+      block.appendChild(appendLine('3 projects showcased:', 'term-accent'));
+      block.appendChild(appendLine('  1. Car365 – Car Rental Platform (Live)'));
+      block.appendChild(appendLine('  2. LEM – Event Management Platform (Live)'));
+      block.appendChild(appendLine('  3. Apex Calculator'));
     } else if (lower === 'education') {
-      block.appendChild(appendLine('G.C.E. Ordinary Level (O/L) Examination — Completed', 'term-success'));
+      block.appendChild(appendLine('Finished G.C.E O/L Examination', 'term-success'));
     } else if (lower === 'location') {
       block.appendChild(appendLine('73/1, New Boundary Road, Sinna Urani, Batticaloa, Sri Lanka', 'term-accent'));
     } else if (lower === 'roadmap') {
-      block.appendChild(appendLine('HTML & CSS -> JavaScript -> Git -> Frontend Frameworks -> Backend & APIs -> Databases & Deploy'));
+      block.appendChild(appendLine('10/10 stages completed: HTML5 -> CSS3 -> Flexbox & Grid -> JS -> DOM & Events -> Functions/Arrays/Objects -> Git & GitHub -> PHP -> Laravel -> MySQL', 'term-success'));
     } else if (lower === 'contact') {
       block.appendChild(appendLine(`Email: ${CONTACT_EMAIL}`, 'term-success'));
     } else if (lower.startsWith('theme ')) {
