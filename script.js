@@ -326,17 +326,55 @@
 
     if (!prefersReducedMotion) {
       tiltCards.forEach((card) => {
+        let targetRX = 0;
+        let targetRY = 0;
+        let targetY = 0;
+        let currentRX = 0;
+        let currentRY = 0;
+        let currentY = 0;
+        let rafId = null;
+
+        const animateTilt = () => {
+          currentRX += (targetRX - currentRX) * 0.085;
+          currentRY += (targetRY - currentRY) * 0.085;
+          currentY += (targetY - currentY) * 0.085;
+
+          const settled =
+            Math.abs(targetRX - currentRX) < 0.01 &&
+            Math.abs(targetRY - currentRY) < 0.01 &&
+            Math.abs(targetY - currentY) < 0.01;
+
+          if (settled && targetRX === 0 && targetRY === 0 && targetY === 0) {
+            card.style.transform = '';
+            rafId = null;
+            return;
+          }
+
+          card.style.transform = `perspective(1000px) rotateX(${currentRX.toFixed(3)}deg) rotateY(${currentRY.toFixed(3)}deg) translateY(${currentY.toFixed(2)}px)`;
+          rafId = window.requestAnimationFrame(animateTilt);
+        };
+
+        const startTilt = () => {
+          if (rafId === null) {
+            rafId = window.requestAnimationFrame(animateTilt);
+          }
+        };
+
         card.addEventListener('mousemove', (event) => {
           const rect = card.getBoundingClientRect();
-          const px = (event.clientX - rect.left) / rect.width;
-          const py = (event.clientY - rect.top) / rect.height;
-          const rotateY = (px - 0.5) * 7;
-          const rotateX = (0.5 - py) * 7;
-          card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-3px)`;
+          const px = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+          const py = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
+          targetRY = (px - 0.5) * 5;
+          targetRX = (0.5 - py) * 5;
+          targetY = -3;
+          startTilt();
         });
 
         card.addEventListener('mouseleave', () => {
-          card.style.transform = '';
+          targetRX = 0;
+          targetRY = 0;
+          targetY = 0;
+          startTilt();
         });
       });
     }

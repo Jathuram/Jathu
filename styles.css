@@ -479,6 +479,7 @@ p {
 .tilt-card {
   transform-style: preserve-3d;
   will-change: transform;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 /* ==========================================================================
